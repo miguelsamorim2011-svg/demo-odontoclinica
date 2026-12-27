@@ -74,3 +74,5 @@ footer{background:var(--milho);color:var(--tinta);padding:clamp(64px,8vw,120px) 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.voa a{animation:none}*{transition:none!important}}
 
 #palco3d img{transform:scale(1.14)}.arcada img{transform:scale(1.1)}
+@media(max-width:760px){.arcada img{transform:none}#palco3d img{transform:scale(1.04)}}
+.caso,.hero{overflow-x:clip}
