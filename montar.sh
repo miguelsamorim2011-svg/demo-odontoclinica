@@ -10,6 +10,8 @@ if [ "$(date +%s)" -ge "$prazo" ]; then
 else
   sed "s/__PRAZO__/$prazo/" index.html > saida/index.html
   cp -r fotos assets saida/
+  # versão nos arquivos, para o navegador não misturar com os antigos
+  sed -i "s/__V__/$(git log -1 --format=%h)/g" saida/index.html saida/assets/estilo.css
   if [ "${EVENTO:-push}" = schedule ]; then publicar=nao; fi
 fi
 echo "publicar=$publicar" >> "${GITHUB_OUTPUT:-/dev/stdout}"

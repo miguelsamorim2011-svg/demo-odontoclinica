@@ -31,7 +31,7 @@ button{font:inherit;color:inherit}
 .hero .zap{background:#35d973;color:#06261a}.hero .zap:hover{background:#fff}
 .hero-texto .ligue{font-size:1.1rem;margin:20px 0 0}.ligue a{color:#fff;font-weight:700}
 .modelo{margin:0;text-align:center}@media(min-width:761px){.modelo{padding-right:clamp(90px,9vw,150px)}}
-#palco3d{height:min(560px,62vh);cursor:grab;touch-action:pan-y;background:url(implante.webp) center/contain no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+#palco3d{height:min(560px,62vh);cursor:grab;touch-action:pan-y;background:url(implante.webp?v=__V__) center/contain no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
 #palco3d:active{cursor:grabbing}#palco3d:has(canvas){background:none}#palco3d canvas{display:block}#palco3d
 .etapas{display:inline-flex;gap:4px;background:#12307f;border-radius:8px;padding:4px}
 .etapas button{border:0;background:none;color:#fff;font-weight:600;padding:11px 18px;border-radius:6px;cursor:pointer}.etapas button:hover{background:#2a4db8}
