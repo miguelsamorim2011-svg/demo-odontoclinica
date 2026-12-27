@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="prazo" content="__PRAZO__">
+<meta name="theme-color" content="#1b3faf">
+<title>Odontoclínica P Norte: demonstração de site</title>
+<meta name="description" content="Site de demonstração, não oficial. Implantes e próteses dentárias em Ceilândia Norte.">
+<link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fontes/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="demo" role="note"><span>Site de demonstração, não oficial.</span> <span>Teste de 12 horas<span id="conta"></span></span></div>
+<header class="nav">
+  <a class="marca" href="#inicio"><span id="logo"><img src="assets/simbolo.svg" alt="" width="40" height="40"></span>Odontoclínica P Norte</a>
+  <nav aria-label="Principal"><a href="#implante">O implante</a><a href="#caso">Seu caso</a><a href="#local">Onde fica</a></nav>
+</header>
+<main id="conteudo">
+<section class="hero" id="inicio" data-comida="maca">
+  <div class="hero-texto">
+    <h1>Volte a comer o que quiser</h1>
+    <p>Implantes e próteses dentárias em Ceilândia Norte, há 19 anos.</p>
+    <a class="btn" href="https://bit.ly/whatsapp-odontoclinicapnorte" target="_blank" rel="noopener">Marcar avaliação no WhatsApp</a>
+  </div>
+  <button class="comida" id="comida" type="button" aria-label="Morder a maçã"></button>
+  <fieldset class="cardapio"><legend>Do que você sente falta?</legend>
+    <label><input type="radio" name="c" value="maca" checked><span>Maçã</span></label>
+    <label><input type="radio" name="c" value="milho"><span>Milho</span></label>
+    <label><input type="radio" name="c" value="carne"><span>Churrasco</span></label>
+    <label><input type="radio" name="c" value="pe"><span>Pé de moleque</span></label>
+  </fieldset>
+</section>
+
+<section class="implante" id="implante">
+  <div class="implante-texto">
+    <h2>O que entra no lugar do dente</h2>
+    <p class="abre">O implante refaz o dente de baixo para cima. São três peças, colocadas nesta ordem.</p>
+    <ol class="etapas" id="etapas">
+      <li><button type="button" data-n="1"><b>Implante</b><span>Um parafuso de titânio que faz o papel da raiz e se une ao osso com o tempo.</span></button></li>
+      <li><button type="button" data-n="2"><b>Pilar</b><span>A peça que liga o implante ao dente novo, na altura da gengiva.</span></button></li>
+      <li><button type="button" data-n="3" aria-current="step"><b>Coroa</b><span>O dente que aparece, feito na cor e no formato dos vizinhos.</span></button></li>
+    </ol>
+  </div>
+  <figure><div id="palco3d" role="img" aria-label="Modelo em 3D de um implante entre dois dentes naturais, com o osso e a gengiva em corte"></div><figcaption>Arraste para girar. Ilustração simplificada, fora de escala.</figcaption></figure>
+</section>
+
+<section class="caso" id="caso">
+  <h2>Qual destes é o seu caso?</h2>
+  <div class="caso-corpo">
+    <div class="opcoes" role="group" aria-label="Escolha o seu caso" id="opcoes">
+      <button type="button" data-k="um" aria-pressed="true">Perdi um dente</button>
+      <button type="button" data-k="todos" aria-pressed="false">Perdi todos ou quase todos</button>
+      <button type="button" data-k="solta" aria-pressed="false">Minha dentadura fica solta</button>
+      <button type="button" data-k="forma" aria-pressed="false">Não gosto do formato dos dentes</button>
+      <button type="button" data-k="cor" aria-pressed="false">Quero dentes mais claros</button>
+    </div>
+    <svg id="arcada" viewBox="0 10 440 340" role="img" aria-label="Arcada dentária vista de cima"></svg>
+    <div class="resposta" aria-live="polite"><h3 id="r-titulo"></h3><p id="r-texto"></p><p class="nota">Quem define o tratamento é o dentista, depois de examinar você.</p><a class="btn" href="https://bit.ly/whatsapp-odontoclinicapnorte" target="_blank" rel="noopener">Conversar sobre o meu caso</a></div>
+  </div>
+</section>
+
+<section class="fotos" id="fotos" hidden><h2>Por dentro da clínica</h2><div class="grade"></div></section>
+
+<section class="fama">
+  <p class="nota49">4,9</p>
+  <div><svg viewBox="0 0 250 46" aria-hidden="true"><defs><path id="e" d="M23 2l6.300 13.600 14.900 1.700-11 10.200 3 14.700L23 34.800 9.800 42.200l3-14.700-11-10.200 14.900-1.700z"/></defs><use href="#e"/><use href="#e" x="51"/><use href="#e" x="102"/><use href="#e" x="153"/><use href="#e" x="204"/></svg>
+  <p>é a nota da clínica no Google, com 460 avaliações.</p>
+  <a href="https://maps.google.com/maps?cid=6388345504984251312" target="_blank" rel="noopener">Ler as avaliações no Google</a></div>
+</section>
+
+<section class="local" id="local">
+  <div>
+    <h2>Onde fica</h2>
+    <p class="aberto" id="aberto"></p>
+    <address>QNP 17 Conjunto B Lote 50<br>Ceilândia Norte, Brasília - DF<br>72241-702</address>
+    <table><caption>Horário de atendimento</caption><tbody>
+      <tr><th scope="row">Segunda a sexta</th><td>8h30 às 18h</td></tr>
+      <tr><th scope="row">Sábado</th><td>8h30 às 12h</td></tr>
+      <tr><th scope="row">Domingo</th><td>Fechado</td></tr></tbody></table>
+    <div class="acoes"><a class="btn" href="https://maps.google.com/maps?cid=6388345504984251312" target="_blank" rel="noopener">Traçar rota</a><a href="tel:+556133748566">(61) 3374-8566</a></div>
+  </div>
+  <iframe title="Mapa da clínica em Ceilândia Norte" loading="lazy" src="https://www.google.com/maps?q=-15.8061958,-48.129299&amp;z=16&amp;hl=pt-BR&amp;output=embed"></iframe>
+</section>
+</main>
+<footer>
+  <p class="convite">O próximo churrasco está marcado?</p>
+  <a class="btn" href="https://bit.ly/whatsapp-odontoclinicapnorte" target="_blank" rel="noopener">Marcar avaliação no WhatsApp</a>
+  <p class="aviso">Proposta de site feita para apresentação à clínica. Esta página não é o site oficial da Odontoclínica P Norte. Dados públicos do Google e do Instagram, consultados em 27/12/2026. Os resultados variam de pessoa para pessoa.</p>
+</footer>
+<div class="voa">
+  <a class="i" href="https://www.instagram.com/odontoclinicapnorte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Instagram</span></a>
+  <a class="z" href="https://bit.ly/whatsapp-odontoclinicapnorte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H11l-5 4v-4H4z"/><path d="M8 9.500h8M8 13h5"/></svg><span>WhatsApp</span></a>
+</div>
+<div id="fechado" hidden><h1>Teste encerrado</h1><p>As 12 horas de demonstração deste site terminaram.</p></div>
+<script src="assets/site.js"></script>
+<script type="module" src="assets/implante.js"></script>
+</body>
+</html>

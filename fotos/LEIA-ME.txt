@@ -1,0 +1,2 @@
+Coloque aqui só imagens autorizadas pela clínica e escreva os nomes em lista.json. Exemplo:
+{ "logo": "logo.png", "fotos": [ { "arquivo": "fachada.jpg", "descricao": "Fachada da clínica" } ] }
