@@ -28,9 +28,10 @@ const naturais = '#fbf3dc', casos = {
   todos: ['Prótese protocolo', 'Uma arcada inteira e fixa, presa sobre alguns implantes. Não se tira para dormir. Precisa de boa escovação em casa e de manutenção na clínica.', () => '#94b2ff', [2, 5, 8, 11]],
   solta: ['Overdenture', 'Uma dentadura que se encaixa em implantes. Fica mais firme para comer e falar, e você continua tirando para limpar.', () => '#fff', [4, 9], 1],
   forma: ['Lentes dentais', 'Lâminas finas coladas na frente dos dentes que aparecem no sorriso, para ajustar forma, cor e pequenos espaços.', i => i > 3 && i < 10 ? '#94b2ff' : naturais, []],
-  cor: ['Clareamento', 'Clareia os dentes naturais com acompanhamento do dentista. Coroas, lentes e restaurações não mudam de cor.', () => '#fff', []]
+  cor: ['Clareamento', 'Clareia os dentes naturais com acompanhamento do dentista. Coroas, lentes e restaurações não mudam de cor.', () => '#fff', []],
+  outro: ['Conte para a clínica', 'Dor, dente quebrado, gengiva sangrando, aparelho ou qualquer outra dúvida: escreva o que está sentindo no WhatsApp e marque uma avaliação.', () => naturais, [], 0, 'Olá! Tenho outro problema e gostaria de marcar uma avaliação. O que está acontecendo é: ']
 };
-function caso(k) { const [t, x, cor, pinos, base] = casos[k]; $('#r-titulo').textContent = t; $('#r-texto').textContent = x; $('#base').setAttribute('opacity', base ? 1 : 0);
+function caso(k) { const [t, x, cor, pinos, base, msg] = casos[k]; $('#r-zap').href = 'https://wa.me/5561995046448?text=' + encodeURIComponent(msg || 'Olá! Gostaria de marcar uma avaliação.'); $('#r-titulo').textContent = t; $('#r-texto').textContent = x; $('#base').setAttribute('opacity', base ? 1 : 0);
   document.querySelectorAll('#arcada .d').forEach((d, i) => d.setAttribute('fill', cor(i))); document.querySelectorAll('#arcada .p').forEach((p, i) => p.setAttribute('opacity', pinos.includes(i) ? 1 : 0)); document.querySelectorAll('#arcada > g').forEach((g, i) => g.querySelector('.s')?.setAttribute('opacity', pinos.includes(i) ? 0 : 1));
   document.querySelectorAll('#opcoes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); }
 $('#opcoes').onclick = e => { const b = e.target.closest('button'); if (b) caso(b.dataset.k); }; caso('um');
