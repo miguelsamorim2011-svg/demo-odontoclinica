@@ -11,24 +11,32 @@ const fim = Number($('meta[name=prazo]').content) * 1000, conta = $('#conta');
   setTimeout(tique, 1000);
 })();
 
-/* Implante: imagens renderizadas; na etapa 3 dá para girar */
-const V = '?v=__V__', palco = $('#palco3d'), giro = [...Array(13)].map((_, i) => `assets/dente/h3_${String(i).padStart(2, '0')}.webp${V}`);
-let etapa = 3, quadro = 3, cache = [];
-const base = palco.querySelector('img');
-function mostrar(src, suave) {
-  const n = suave ? base.cloneNode() : palco.lastElementChild; if (!suave) { n.src = src; return; }
-  n.style.opacity = 0; n.onload = () => { requestAnimationFrame(() => requestAnimationFrame(() => { n.style.opacity = 1; [...palco.children].forEach(x => { if (x !== n) x.style.opacity = 0; }); })); setTimeout(() => { while (palco.firstElementChild !== n && palco.contains(n)) palco.firstElementChild.remove(); }, 450); };
-  n.src = src; palco.append(n);
+/* Implante: animação da montagem com imagens renderizadas; pronta a coroa, dá para girar */
+const V = '?v=__V__', palco = $('#palco3d'), tela = palco.querySelector('canvas'), ctx = tela.getContext('2d'), fixa = palco.querySelector('img');
+const nn = i => String(i).padStart(2, '0'), foto = n => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = `assets/dente/${n}.webp${V}`; });
+const QUADROS = { 1: 20, 2: 12, 3: 12 }, CORTE = [180, 0, 360, 625];
+let filme, giro, etapa = 3, vez = 0, angulo = 3;
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+function marcar(n) { etapa = n; document.querySelectorAll('#etapas button').forEach(b => { const s = +b.dataset.n === n; s ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); if (s) $('#peca').textContent = b.dataset.t; }); }
+function pintar(n, i) { ctx.clearRect(0, 0, 720, 720); ctx.drawImage(filme.base, 0, 0); if (n) { ctx.clearRect(...CORTE); ctx.drawImage(filme[n][i], CORTE[0], CORTE[1]); } }
+const carregarFilme = async () => { if (filme) return; const f = {}; [f.base, f[1], f[2], f[3]] = await Promise.all([foto('n0'), ...[1, 2, 3].map(n => Promise.all([...Array(QUADROS[n])].map((_, i) => foto(`n${n}_${nn(i)}`))))]); filme = f; };
+function rodar(n, eu) { return new Promise(fim => { const dur = n === 1 ? 1500 : 850, t0 = performance.now(); (function q(t) { if (eu !== vez) return fim(false); const k = Math.min(1, Math.max(0, (t - t0) / dur)); pintar(n, Math.round(k * (QUADROS[n] - 1))); k < 1 ? requestAnimationFrame(q) : fim(true); })(t0); }); }
+async function montar(de, ate) { // coloca as peças, uma por uma
+  const eu = ++vez; palco.classList.remove('gira'); angulo = 3;
+  try { await carregarFilme(); } catch { marcar(ate); return; }
+  if (eu !== vez) return;
+  tela.hidden = false; fixa.hidden = true;
+  if (de === 1 && ate === 3) { pintar(0); await pausa(450); }
+  for (let n = de; n <= ate; n++) { if (eu !== vez) return; marcar(n); if (quieto) { pintar(n, QUADROS[n] - 1); continue; } if (!await rodar(n, eu)) return; if (n < ate) await pausa(700); }
+  if (eu === vez && ate === 3) palco.classList.add('gira');
 }
-function carregar() { if (!cache.length) cache = [...giro, `assets/dente/h1.webp${V}`, `assets/dente/h2.webp${V}`].map(s => { const i = new Image(); i.src = s; return i; }); }
-addEventListener('load', () => setTimeout(carregar, 600)); palco.classList.add('gira');
-let px = null, acum = 0;
-palco.addEventListener('pointerdown', e => { if (etapa !== 3) return; carregar(); px = e.clientX; acum = quadro; palco.setPointerCapture(e.pointerId); });
-palco.addEventListener('pointermove', e => { if (px === null) return; acum = Math.max(0, Math.min(12, acum + (e.clientX - px) / 26)); px = e.clientX; const q = Math.round(acum); if (q !== quadro) { quadro = q; mostrar(giro[q]); } });
+$('#etapas').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.n ? montar(+b.dataset.n, +b.dataset.n) : montar(1, 3); };
+let px = null, acum = 3;
+palco.addEventListener('pointerdown', async e => { if (!palco.classList.contains('gira')) return; px = e.clientX; acum = angulo; palco.setPointerCapture(e.pointerId); giro ||= Promise.all([...Array(13)].map((_, i) => foto(`h3_${nn(i)}`))); });
+palco.addEventListener('pointermove', async e => { if (px === null) return; acum = Math.max(0, Math.min(12, acum + (e.clientX - px) / 26)); px = e.clientX; const q = Math.round(acum); if (q === angulo) return; angulo = q; const eu = vez, g = await giro; if (eu === vez && angulo === q) { ctx.clearRect(0, 0, 720, 720); ctx.drawImage(g[q], 0, 0); } });
 for (const n of ['pointerup', 'pointercancel']) palco.addEventListener(n, () => px = null);
-$('#etapas').onclick = e => { const b = e.target.closest('button'); if (!b || +b.dataset.n === etapa) return; etapa = +b.dataset.n; quadro = 3;
-  document.querySelectorAll('#etapas button').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'step'); $('#peca').textContent = b.dataset.t; palco.classList.toggle('gira', etapa === 3);
-  mostrar(etapa === 3 ? giro[3] : `assets/dente/h${etapa}.webp${V}`, true); };
+if (quieto) palco.classList.add('gira'), carregarFilme().then(() => { tela.hidden = false; fixa.hidden = true; pintar(3, 11); }).catch(() => {});
+else new IntersectionObserver(([x], o) => { if (x.isIntersecting) { o.disconnect(); montar(1, 3); } }, { threshold: .4 }).observe(palco);
 
 /* Qual é o seu caso */
 const casos = {

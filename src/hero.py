@@ -20,7 +20,7 @@ for cx,a,b in ((-9.6,3.2,3.7),(11.05,4.4,4.3),(0,4.0,4.0)): # borda arredondada 
 corpo=smax(smax(np.abs(X)-W,-(Y-.0),.5),Y-7.8,1.2)
 n1=ruido((X.shape[0],Y.shape[1],Z.shape[2]),7,3)
 go=smax(smax(corpo,(Z-G)*.75,.5),-(Z-(-2.6+.25*np.cos(X*.55)))*.9,.18)+.035*n1
-v,t=malha(go,lo,d); obj('g',v,t,M['geng'],pai=eixo)
+go=np.maximum(go,-(np.sqrt(X**2+Y**2)-2.0)*np.where(Z>-3.2,1,1));v,t=malha(go,lo,d); obj('g',v,t,M['geng'],pai=eixo)
 topo=-2.75+.25*np.cos(X*.55)
 ob=smax(smax(corpo,Z-topo,.35),-(Z+17.6),.5)
 cort=np.minimum(np.minimum(topo-Z,Z+17.6),W-np.abs(X)) # casca cortical
@@ -32,6 +32,7 @@ borda=np.minimum(cort-.5,prox)
 lim=.12+1.7*np.exp(-np.clip(borda,0,9)/.55)+.5*ss(-9,-3,Z)
 poro=(n-lim)*.24
 ob=np.maximum(ob,np.minimum(poro,2.4-Y))+.02*n1
+furo=np.maximum(np.sqrt(X**2+Y**2)-(1.98-.55*ss(-6,-14.2,Z)),-(Z+14.2)); ob=np.maximum(ob,-furo)
 v,t=malha(ob,lo,d); obj('o',v,t,M['osso'],pai=eixo)
 # fundo escuro dos poros
 v,t=malha(np.maximum(np.maximum(np.abs(X)-W+.8,np.abs(Y-3.2)-.9),np.abs(Z+10)-6.8)+0*n1,lo,d); m,b=mat('med',(.50,.27,.15),Roughness=.55); obj('med',v,t,m,pai=eixo)
@@ -42,10 +43,19 @@ s.render.resolution_x=s.render.resolution_y=px; s.cycles.samples=am
 import time
 def render(nome): t0=time.time(); s.render.filepath=f'/home/claude/build/r/{nome}.png'; bpy.ops.render.render(write_still=True); print(nome,round(time.time()-t0,1),flush=True)
 def etapa(n): pil.hide_render=n<2; coroa.hide_render=n<3
+eixo.rotation_euler[2]=math.radians(-18)
+def pos(i,p,c):
+    for o,v,b in ((imp,i,-2.3),(pil,p,-2.3),(coroa,c,.15)): o.hide_render=v is None; o.location[2]=b+(v or 0)
 if modo=='teste':
-    eixo.rotation_euler[2]=math.radians(-16); etapa(3); render('t3'); etapa(1); render('t1')
+    pos(None,None,None); render('n0'); pos(9,None,None); render('na'); pos(0,6,None); render('nb')
 else:
-    etapa(3)
-    for i,a in enumerate(np.linspace(-36,36,13)): eixo.rotation_euler[2]=math.radians(a); render(f'h3_{i:02d}')
-    eixo.rotation_euler[2]=math.radians(-18)
-    for n in (1,2): etapa(n); render(f'h{n}')
+    pos(None,None,None); render('n0')
+    r=s.render; r.use_border=True; r.use_crop_to_border=False; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=.28,.70,.16,1
+    q=lambda n:1-(np.linspace(0,1,n))
+    # implante: chega por cima e entra rosqueando
+    N=20
+    for k,u in enumerate(np.linspace(0,1,N)):
+        z=16.5*(1-u)**1.5; imp.rotation_euler[2]=-z*1.15; pos(z,None,None); render(f'n1_{k:02d}')
+    imp.rotation_euler[2]=0
+    for k,u in enumerate(np.linspace(0,1,12)): pos(0,11*(1-ss(0,1,u)) if u<1 else 0,None); render(f'n2_{k:02d}')
+    for k,u in enumerate(np.linspace(0,1,12)): pos(0,0,10*(1-ss(0,1,u)) if u<1 else 0); render(f'n3_{k:02d}')
