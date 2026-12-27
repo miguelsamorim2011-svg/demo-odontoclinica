@@ -81,3 +81,4 @@ footer{background:var(--milho);color:var(--tinta);padding:clamp(64px,8vw,120px) 
 @media(max-width:760px){body{font-size:1.060rem}.nav nav{display:none}.hero{display:flex;flex-direction:column;padding-top:38px;min-height:0}.hero-texto{align-self:stretch}.comida{width:min(100%,430px);margin:6px auto -8px;align-self:center}.cardapio{margin-top:18px;align-self:stretch;padding-right:0}.caso-corpo{grid-template-columns:1fr}.fama{flex-direction:column;align-items:flex-start}.local{grid-template-columns:1fr}
 .voa a{width:50px;height:50px;padding:0;justify-content:center}.voa span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.voa a{animation:none}*{transition:none!important}}
+.sem3d{cursor:default!important}.sem3d+figcaption{font-size:0}.sem3d+figcaption::after{content:"Ilustração simplificada, fora de escala.";font-size:.95rem}
