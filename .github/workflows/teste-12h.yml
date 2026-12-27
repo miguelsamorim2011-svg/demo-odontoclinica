@@ -29,4 +29,6 @@ jobs:
         with:
           path: saida
       - if: steps.montar.outputs.publicar == 'sim'
+        run: sleep 10
+      - if: steps.montar.outputs.publicar == 'sim'
         uses: actions/deploy-pages@v4

@@ -17,35 +17,25 @@
 <div class="demo" role="note"><span>Site de demonstração, não oficial.</span> <span>Teste de 12 horas<span id="conta"></span></span></div>
 <header class="nav">
   <a class="marca" href="#inicio"><span id="logo"><img src="assets/simbolo.svg" alt="" width="40" height="40"></span>Odontoclínica P Norte</a>
-  <nav aria-label="Principal"><a href="#implante">O implante</a><a href="#caso">Seu caso</a><a href="#local">Onde fica</a></nav>
+  <nav aria-label="Principal"><a href="#caso">Tratamentos</a><a href="#local">Onde fica</a></nav><a class="zap curto" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 13h5"/></svg><span>Marcar avaliação</span></a>
 </header>
 <main id="conteudo">
-<section class="hero" id="inicio" data-comida="maca">
+<section class="hero" id="inicio">
   <div class="hero-texto">
     <h1>Volte a comer o que quiser</h1>
     <p>Implantes e próteses dentárias em Ceilândia Norte, há 19 anos.</p>
-    <a class="btn" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Marcar avaliação no WhatsApp</a>
+    <a class="zap" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 13h5"/></svg><span>Marcar avaliação no WhatsApp</span></a>
+    <p class="ligue">Se preferir, ligue <a href="tel:+556133748566">(61) 3374-8566</a></p>
   </div>
-  <button class="comida" id="comida" type="button" aria-label="Morder a maçã"></button>
-  <fieldset class="cardapio"><legend>Do que você sente falta?</legend>
-    <label><input type="radio" name="c" value="maca" checked><span>Maçã</span></label>
-    <label><input type="radio" name="c" value="milho"><span>Milho</span></label>
-    <label><input type="radio" name="c" value="carne"><span>Churrasco</span></label>
-    <label><input type="radio" name="c" value="pe"><span>Pé de moleque</span></label>
-  </fieldset>
-</section>
-
-<section class="implante" id="implante">
-  <div class="implante-texto">
-    <h2>O que entra no lugar do dente</h2>
-    <p class="abre">O implante refaz o dente de baixo para cima. São três peças, colocadas nesta ordem.</p>
-    <ol class="etapas" id="etapas">
-      <li><button type="button" data-n="1"><b>Implante</b><span>Um parafuso de titânio que faz o papel da raiz e se une ao osso com o tempo.</span></button></li>
-      <li><button type="button" data-n="2"><b>Pilar</b><span>A peça que liga o implante ao dente novo, na altura da gengiva.</span></button></li>
-      <li><button type="button" data-n="3" aria-current="step"><b>Coroa</b><span>O dente que aparece, feito na cor e no formato dos vizinhos.</span></button></li>
-    </ol>
-  </div>
-  <figure><div id="palco3d" role="img" aria-label="Modelo em 3D de um implante entre dois dentes naturais, com o osso e a gengiva em corte"></div><figcaption>Arraste para girar. Ilustração simplificada, fora de escala.</figcaption></figure>
+  <figure class="modelo" id="implante">
+    <div id="palco3d" role="img" aria-label="Implante dentário entre dois dentes naturais, com o osso e a gengiva em corte"></div>
+    <div class="etapas" id="etapas" role="group" aria-label="Peças do implante">
+      <button type="button" data-n="1" data-t="O parafuso de titânio que faz o papel da raiz."><b>1</b> Implante</button>
+      <button type="button" data-n="2" data-t="A peça que liga o implante ao dente novo."><b>2</b> Pilar</button>
+      <button type="button" data-n="3" data-t="O dente que aparece, na cor e no formato dos vizinhos." aria-current="step"><b>3</b> Coroa</button>
+    </div>
+    <figcaption id="peca" aria-live="polite">O dente que aparece, na cor e no formato dos vizinhos.</figcaption>
+  </figure>
 </section>
 
 <section class="caso" id="caso">
@@ -59,7 +49,7 @@
       <button type="button" data-k="cor" aria-pressed="false">Quero dentes mais claros</button>
     </div>
     <svg id="arcada" viewBox="0 10 440 340" role="img" aria-label="Arcada dentária vista de cima"></svg>
-    <div class="resposta" aria-live="polite"><h3 id="r-titulo"></h3><p id="r-texto"></p><p class="nota">Quem define o tratamento é o dentista, depois de examinar você.</p><a class="btn" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Conversar sobre o meu caso</a></div>
+    <div class="resposta" aria-live="polite"><h3 id="r-titulo"></h3><p id="r-texto"></p><p class="nota">Quem define o tratamento é o dentista, depois de examinar você.</p><a class="zap" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 13h5"/></svg><span>Falar sobre o meu caso</span></a></div>
   </div>
 </section>
 
@@ -87,13 +77,13 @@
 </section>
 </main>
 <footer>
-  <p class="convite">O próximo churrasco está marcado?</p>
-  <a class="btn" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Marcar avaliação no WhatsApp</a>
+  <p class="convite">Vamos marcar sua avaliação?</p>
+  <a class="zap" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 13h5"/></svg><span>Marcar avaliação no WhatsApp</span></a>
   <p class="aviso">Proposta de site feita para apresentação à clínica. Esta página não é o site oficial da Odontoclínica P Norte. Dados públicos do Google e do Instagram, consultados em 27/12/2026. Os resultados variam de pessoa para pessoa.</p>
 </footer>
 <div class="voa">
-  <a class="i" href="https://www.instagram.com/odontoclinicapnorte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Instagram</span></a>
-  <a class="z" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H11l-5 4v-4H4z"/><path d="M8 9.500h8M8 13h5"/></svg><span>WhatsApp</span></a>
+  <a class="i" href="https://www.instagram.com/odontoclinicapnorte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
+  <a class="z" href="https://wa.me/5561995046448?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 13h5"/></svg><span>WhatsApp</span></a>
 </div>
 <div id="fechado" hidden><h1>Teste encerrado</h1><p>As 12 horas de demonstração deste site terminaram.</p></div>
 <script src="assets/site.js"></script>

@@ -5,7 +5,7 @@ const suave = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); re
 function iniciar() {
   const r = new T.WebGLRenderer({ antialias: true, alpha: true });
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
-  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
   palco.replaceChildren(r.domElement);
   const cena = new T.Scene();
@@ -79,7 +79,7 @@ function iniciar() {
     mundo.rotation.set(.06, giro, 0);
   }
   function medir() {
-    const w = palco.clientWidth, h = palco.clientHeight; r.setSize(w, h); cam.aspect = w / h;
+    const w = palco.clientWidth || 1, h = palco.clientHeight; r.setSize(w, h); cam.aspect = w / h;
     const d = Math.max(7.6 / (2 * Math.tan(cam.fov * Math.PI / 360)), 7.6 / (2 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect));
     cam.position.set(0, 1.5, d + 1); cam.lookAt(0, -.55, 0); cam.updateProjectionMatrix(); sujo = true;
   }
